@@ -1,0 +1,57 @@
+@use '../../styles/variables.scss' as *;
+@use './../../styles/mixins.scss' as *;
+
+.profile {
+    padding: 64px 0;
+
+    @include vp-1024 {
+        padding: 16px 0 0;
+    }
+
+    &__title {
+        font-family: $font-play;
+        color: $color-white;
+        font-weight: 700;
+        font-size: 48px;
+        line-height: 56px;
+        margin: 0 0 64px 0;
+
+        @include vp-1024 {
+            font-size: 24px;
+            line-height: 32px;
+            margin: 0 0 40px 0;
+        }
+    }
+
+    &__nav {
+        display: flex;
+        gap: 64px;
+
+        @include vp-1024 {
+            gap: 24px;
+        }
+    }
+
+    &__link {
+        font-family: $font-play;
+        color: $color-white;
+        font-weight: 400;
+        font-size: 24px;
+        line-height: 32px;
+        text-decoration: none;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        border-bottom: 1.5px solid transparent;
+
+        &:hover,
+        &:focus-visible {
+            border-bottom: 1.5px solid $color-heliotrope;
+        }
+
+        & svg {
+            height: 24px;
+            width: 24px;
+        }
+    }
+}

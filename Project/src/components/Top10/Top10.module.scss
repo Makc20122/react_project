@@ -1,0 +1,96 @@
+@use '../../styles/variables.scss' as *;
+@use './../../styles/mixins.scss' as *;
+
+.top10 {
+    padding: 40px 0 120px;
+
+    @include vp-1024 {
+        padding: 32px 0 0;
+    }
+
+    &__title {
+        font-family: $font-play;
+        color: $color-white;
+        font-weight: 700;
+        font-size: 40px;
+        line-height: 48px;
+        margin: 0 0 64px 0;
+
+        @include vp-1024 {
+            font-size: 24px;
+            line-height: 32px;
+            margin: 0;
+        }
+    }
+
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 64px 40px;
+        list-style-type: none;
+        counter-reset: counter;
+
+        @include vp-1024 {
+            overflow-x: auto;
+            display: flex;
+            gap: 40px;
+            padding: 40px 50px 32px;
+            margin: 0px -50px;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+        }
+
+        @include vp-768 {
+            padding: 40px 20px 32px;
+            margin: 0px -20px;
+        }
+    }
+
+    &__item {
+        counter-increment: counter;
+        position: relative;
+        border: 1px solid $color-white-quarter;
+        box-shadow: 0px 0px 80px 0px $color-white-third;
+        background-color: $color-shisha-coal;
+        border-radius: 16px;
+
+        @include vp-1024 {
+            box-shadow: 0px 0px 32px 0px #FFFFFF54;
+        }
+
+        &::before {
+            content: counter(counter);
+            position: absolute;
+            left: -12px;
+            top: -12px;
+            padding: 8px 24px;
+            background-color: $color-white;
+            color: $color-cicumorbital-violet;
+            font-family: $font-play;
+            font-weight: 700;
+            font-size: 24px;
+            line-height: 32px;
+            border-radius: 50px;
+        }
+    }
+
+    &__link {
+        height: 100%;
+        width: 100%;
+        display: flex;
+    }
+
+    &__img {
+        border-radius: 16px;
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+
+        @include vp-1024 {
+            height: 336px;
+            width: 224px;
+        }
+    }
+}

@@ -1,0 +1,114 @@
+@use '../../styles/variables.scss' as *;
+@use './../../styles/mixins.scss' as *;
+
+.settings {
+    min-height: calc(100vh - 96px - 120px - 64px);
+    margin: 0 0 64px 0;
+    padding: 40px 0 0;
+
+    &__list {
+        list-style-type: none;
+        display: grid;
+        gap: 40px;
+        margin: 0 0 64px 0;
+
+        @include vp-1024 {
+            padding: 40px 0;
+        }
+    }
+
+    &__item {
+        display: flex;
+        gap: 10px;
+    }
+
+    &__img {
+        background-color: $color-semi-white;
+        height: 60px;
+        width: 60px;
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 5px;
+
+        @include vp-1024 {
+            height: 48px;
+            width: 48px;
+        }
+    }
+
+    &__initials {
+        font-family: $font-play;
+        color: $color-white;
+        font-weight: 700;
+        font-size: 24px;
+        line-height: 32px;
+    }
+
+    &__logo {
+        height: 24px;
+        width: 24px;
+        color: $color-white;
+    }
+
+    &__text {
+        display: grid;
+        gap: 4px;
+    }
+
+    &__label {
+        font-family: $font-play;
+        color: $color-white;
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 24px;
+
+        @include vp-1024 {
+            color: $color-semi-white;
+            font-size: 14px;
+            line-height: 20px;
+        }
+    }
+
+    &__value {
+        font-family: $font-play;
+        color: $color-white;
+        font-weight: 700;
+        font-size: 24px;
+        line-height: 32px;
+
+        @include vp-1024 {
+            font-size: 18px;
+            line-height: 24px;
+        }
+    }
+
+    &__btn {
+        color: $color-white;
+        border: none;
+        width: fit-content;
+        border-radius: 28px;
+        padding: 16px 48px;
+        font-family: $font-play;
+        font-weight: 700;
+        font-style: Bold;
+        font-size: 18px;
+        line-height: 24px;
+        background-color: $color-blue-jeans;
+        display: flex;
+        text-decoration: none;
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible {
+            background-color: $color-east-bay;
+            color: $color-semi-white;
+        }
+
+        @include vp-1024 {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+}

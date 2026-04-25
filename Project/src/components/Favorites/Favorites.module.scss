@@ -1,0 +1,101 @@
+@use './../../styles/variables.scss' as *;
+@use './../../styles/mixins.scss' as *;
+
+.movie {
+    margin: 0;
+    min-height: calc(100vh - 96px - 120px);
+
+    &__back {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+    }
+
+    &__arrow {
+        margin: 0 16px 0 0;
+    }
+
+    &__title {
+        padding: 64px 0;
+        font-family: $font-play;
+        font-weight: 700;
+        font-size: 48px;
+        line-height: 56px;
+        text-transform: capitalize;
+    }
+
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 64px 40px;
+        list-style-type: none;
+        counter-reset: counter;
+        margin: 0 0 64px 0;
+
+        @include vp-1024 {
+            overflow-x: auto;
+            display: flex;
+            gap: 40px;
+            padding: 40px 50px;
+            margin: 0 -50px;
+
+            @include vp-768 {
+                padding: 40px 20px;
+                margin: 0 -20px;
+            }
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+        }
+    }
+
+    &__item {
+        flex-shrink: 0;
+        position: relative;
+        border: 1px solid $color-white-quarter;
+        box-shadow: 0px 0px 80px 0px $color-white-third;
+        background-color: $color-shisha-coal;
+        border-radius: 16px;
+        overflow: hidden;
+
+        @include vp-1024 {
+            box-shadow: 0px 0px 40px 0px $color-white-third;
+        }
+    }
+
+    &__link {
+        display: flex;
+        width: 100%;
+        height: 100%;
+    }
+
+    &__img {
+        height: 100%;
+        width: 100%;
+        // object-fit: cover;
+
+        @include vp-1024 {
+            height: 336px;
+            width: 224px;
+        }
+    }
+
+    &__btn {
+        margin: 0 auto;
+        border: none;
+        width: fit-content;
+        border-radius: 28px;
+        padding: 16px 48px;
+        font-family: $font-play;
+        font-weight: 700;
+        font-style: Bold;
+        font-size: 18px;
+        line-height: 24px;
+        background-color: $color-bg-grey;
+        display: flex;
+        text-decoration: none;
+        cursor: pointer;
+        background-color: $color-blue-jeans;
+    }
+}

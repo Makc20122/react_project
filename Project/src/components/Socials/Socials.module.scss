@@ -1,0 +1,66 @@
+@use './../../styles/variables.scss' as *;
+@use './../../styles/mixins.scss' as *;
+
+.socials {
+    padding: 40px 0;
+    margin: auto 0 0;
+    display: flex;
+
+    @include vp-1024 {
+        padding: 24px 0;
+    }
+
+    &__list {
+        padding: 0;
+        margin: 0;
+        list-style-type: none;
+        display: flex;
+        gap: 24px;
+        padding: 2px 0;
+        justify-content: flex-end;
+
+        @include vp-1024 {
+            justify-content: start;
+        }
+    }
+
+    &__item {
+        width: 36px;
+        height: 36px;
+        border: 1px solid $color-content-rich;
+        color: $color-content-rich;
+        border-radius: 8px;
+
+        &:hover,
+        &:focus-visible {
+            border-color: $color-white;
+            color: $color-white;
+        }
+
+        @include vp-1024 {
+            height: 24px;
+            width: 24px;
+        }
+    }
+
+    &__link {
+        height: 100%;
+        width: 100%;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: inherit;
+    }
+
+    &__svg {
+        width: 24px;
+        height: 24px;
+        color: inherit;
+
+        @include vp-1024 {
+            height: 12px;
+            width: 12px;
+        }
+    }
+}

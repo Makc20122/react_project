@@ -1,0 +1,41 @@
+@use '../../styles/variables.scss' as *;
+
+.input {
+    position: relative;
+
+    &__logo {
+        height: 24px;
+        width: 24px;
+        color: $color-black-40;
+        position: absolute;
+        top: 16px;
+        left: 19px;
+        pointer-events: none;
+    }
+
+    &__field {
+        padding: 16px 16px 16px 52px;
+        height: 56px;
+        width: 100%;
+        border: 1px solid $color-black-40;
+        font-family: $font-play;
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 24px;
+        border-radius: 8px;
+    }
+
+    &__error {
+        color: $color-error;
+        font-size: 12px;
+        margin-top: 4px;
+        display: block;
+
+        .input__field,
+        .input__logo {
+            border-color: $color-error;
+            color: $color-error;
+            opacity: 1;
+        }
+    }
+}

@@ -1,0 +1,204 @@
+@use './../../styles/variables.scss' as *;
+@use './../../styles/mixins.scss' as *;
+
+.hero {
+    min-height: calc(100vh - 96px - 32px);
+    padding: 32px 0 0;
+    display: flex;
+    flex-direction: column;
+
+    @include vp-1024 {
+        min-height: calc(100vh - 64px - 32px);
+    }
+
+    &__about {
+        display: flex;
+        flex-grow: 1;
+        justify-content: space-between;
+        gap: 16px;
+        height: 100%;
+
+        @include vp-1440 {
+            flex-direction: column-reverse;
+        }
+    }
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    &__metrics {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+    }
+
+    &__rating {
+        color: $color-white;
+        padding: 4px 12px;
+        font-family: $font-play;
+        font-weight: 700;
+        font-size: 18px;
+        line-height: 24px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+
+        &--rating-red {
+            background-color: $color-lionheart;
+        }
+
+        &--rating-green {
+            background-color: $color-temperamental-green;
+        }
+
+        &--rating-grey {
+            background-color: $color-lucky-grey;
+        }
+
+        &--rating-gold {
+            background-color: $color-nuclear-fallout;
+        }
+    }
+
+    &__star {
+        width: 16px;
+        height: 16px;
+    }
+
+    &__metric {
+        font-family: $font-play;
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 24px;
+        color: $color-content-secondary;
+
+        @include vp-1024 {
+            font-size: 14px;
+            line-height: 20px;
+        }
+    }
+
+    &__title {
+        color: $color-white;
+        font-family: $font-play;
+        font-weight: 700;
+        font-size: 48px;
+        line-height: 56px;
+
+        @include vp-1024 {
+            font-size: 24px;
+            line-height: 32px;
+        }
+    }
+
+    &__text {
+        font-family: $font-play;
+        font-weight: 400;
+        font-size: 24px;
+        line-height: 32px;
+        color: $color-content-secondary;
+        margin: 0 0 32px 0;
+
+        @include vp-1024 {
+            font-size: 18px;
+            line-height: 24px;
+        }
+    }
+
+    &__nav {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+
+        @include vp-1440 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+
+    &__btn {
+        color: $color-white;
+        border: none;
+        width: fit-content;
+        border-radius: 28px;
+        padding: 16px 48px;
+        font-family: $font-play;
+        font-weight: 700;
+        font-size: 18px;
+        line-height: 24px;
+        background-color: $color-bg-grey;
+        display: flex;
+        text-decoration: none;
+        cursor: pointer;
+        justify-content: center;
+        text-wrap: nowrap;
+
+        &:hover,
+        &:focus-visible {
+            background-color: $color-black-40;
+            color: $color-semi-white;
+        }
+
+        @include vp-1440 {
+            width: 100%;
+        }
+
+        &--accent {
+            background-color: $color-blue-jeans;
+
+            &:hover,
+            &:focus-visible {
+                background-color: $color-east-bay;
+                color: $color-semi-white;
+            }
+
+            @include vp-1440 {
+                grid-column: span 4;
+            }
+        }
+
+        &--xl {
+            grid-column: span 3;
+        }
+
+        &--midi {
+            grid-column: span 2;
+        }
+
+        &--mini {
+            padding: 16px 22px;
+        }
+    }
+
+    &__svg {
+        height: 24px;
+        width: 24px;
+    }
+
+    &__poster {
+        display: flex;
+        min-width: 52%;
+    }
+
+    &__img {
+        object-fit: cover;
+        object-position: 50% 10%;
+        width: 100%;
+        max-height: calc(100vh - 96px - 32px);
+        border-radius: 16px;
+
+        @include vp-1024 {
+            width: 100%;
+            max-height: 50vh;
+        }
+
+        @media screen and (max-width: 400px) {
+            height: 234px;
+        }
+    }
+}

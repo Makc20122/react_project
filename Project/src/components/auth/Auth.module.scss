@@ -1,0 +1,142 @@
+@use '../../styles/variables.scss' as *;
+@use '../../styles/mixins.scss' as *;
+
+.auth {
+    background-color: $color-white;
+    padding: 30px;
+    border-radius: 24px;
+    position: relative;
+    padding: 64px 40px;
+    width: 420px;
+
+    @include vp-1024 {
+        position: absolute;
+        width: 335px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -35%);
+    }
+
+    &__close {
+        top: 0;
+        right: -72px;
+        background-color: $color-white;
+        border-radius: 24px;
+        border: none;
+        position: absolute;
+        padding: 12px;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+
+        @media screen and (max-width: 600px) {
+            right: 8px;
+            top: 8px;
+        }
+
+        &:hover,
+        &:focus-visible {
+            color: $color-black-40;
+        }
+
+        & svg {
+            width: 24px;
+            height: 24px;
+        }
+
+    }
+
+    &__logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 13px;
+        margin: 0 0 40px 0;
+    }
+
+    &__img {
+        height: 35px;
+        width: 35px;
+    }
+
+    &__logo-text {
+        transform: translateY(5px);
+        height: 20px;
+        width: 92px;
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    &__title {
+        color: $color-black;
+        font-family: $font-play;
+        font-weight: 700;
+        font-size: 24px;
+        line-height: 32px;
+        text-align: center;
+    }
+
+    &__inputs {
+        display: grid;
+        gap: 12px;
+    }
+
+    &__btn {
+        color: $color-white;
+        border: none;
+        width: fit-content;
+        border-radius: 28px;
+        padding: 16px 48px;
+        font-family: $font-play;
+        font-weight: 700;
+        font-style: Bold;
+        font-size: 18px;
+        line-height: 24px;
+        background-color: $color-blue-jeans;
+        text-decoration: none;
+        cursor: pointer;
+        width: 100%;
+
+        &:hover,
+        &:focus-visible {
+            background-color: $color-east-bay;
+            color: $color-semi-white;
+        }
+    }
+
+    &__link {
+        font-family: $font-play;
+        color: $color-black;
+        font-weight: 700;
+        font-size: 18px;
+        line-height: 24px;
+        cursor: pointer;
+        width: fit-content;
+        border: none;
+        background-color: transparent;
+        margin: 0 auto;
+
+        &:hover,
+        &:focus-visible {
+            color: $color-black-40;
+        }
+    }
+
+    &__success {
+        display: grid;
+        gap: 24px;
+    }
+
+    &__text {
+        font-family: $font-play;
+        color: $color-black;
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 24px;
+        text-align: center;
+    }
+}

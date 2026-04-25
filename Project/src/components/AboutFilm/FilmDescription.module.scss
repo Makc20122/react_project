@@ -1,0 +1,79 @@
+@use '../../styles/variables.scss' as *;
+@use './../../styles/mixins.scss' as *;
+
+.description {
+    padding: 40px 0;
+    display: flex;
+    flex-direction: column;
+
+    @include vp-1024 {
+        padding: 40px 0;
+    }
+
+    &__title {
+        font-family: $font-play;
+        color: $color-white;
+        font-weight: 700;
+        font-size: 40px;
+        line-height: 48px;
+        margin: 0 0 64px 0;
+
+        @include vp-1024 {
+            font-size: 24px;
+            line-height: 32px;
+            margin: 0 0 40px 0;
+        }
+    }
+
+    &__list {
+        padding: 0;
+        margin: 0;
+        list-style-type: none;
+        width: 50%;
+
+        @include vp-1024 {
+            display: grid;
+            width: 100%;
+            gap: 12px;
+        }
+    }
+
+    &__item {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px dashed $color-semi-white;
+
+        @include vp-1024 {
+            flex-direction: column;
+            border: none;
+            gap: 4px;
+        }
+    }
+
+    &__label {
+        font-family: $font-play;
+        color: $color-white;
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 24px;
+
+        @include vp-1024 {
+            color: $color-semi-white;
+            font-size: 14px;
+            line-height: 20px;
+        }
+    }
+
+    &__value {
+        font-family: $font-play;
+        color: $color-white;
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 24px;
+
+        @include vp-1024 {
+            font-size: 18px;
+            line-height: 24px;
+        }
+    }
+}

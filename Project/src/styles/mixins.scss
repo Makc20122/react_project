@@ -1,0 +1,17 @@
+@mixin vp-1440 {
+    @media (max-width: 1439px) {
+        @content
+    }
+}
+
+@mixin vp-1024 {
+    @media (max-width: 1023px) {
+        @content
+    }
+}
+
+@mixin vp-768 {
+    @media (max-width: 767px) {
+        @content
+    }
+}
